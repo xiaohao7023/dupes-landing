@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dupes — Find & Remove Duplicate Photos on iPhone | On-device, private</title>
+<meta name="description" content="Dupes finds duplicate, similar, screenshot and large-video clutter on your iPhone, shows how much space you can reclaim, and lets you review before anything is deleted. Analysis runs on your device — your photos are never uploaded.">
+<link rel="canonical" href="https://dupes.haoapps.tech/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dupes — Find & Remove Duplicate Photos on iPhone">
+<meta property="og:description" content="See what is taking up space. Review before anything is deleted. Analyzed privately on your device.">
+<meta property="og:url" content="https://dupes.haoapps.tech/">
+<meta property="og:image" content="https://dupes.haoapps.tech/assets/shot1.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Urbanist:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16213a;--ink2:#4a5a78;--line:#e2e7f0;--blue:#1d4ed8;--blue2:#2f6bf0;--cream:#f6f4f0;--card:#fff;--ok:#0f7b52}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.65 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:Urbanist,Inter,sans-serif;margin:0;line-height:1.15;letter-spacing:-.01em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+a{color:var(--blue);text-decoration:none}
+.nav{position:sticky;top:0;background:rgba(246,244,240,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:5}
+.nav-in{display:flex;align-items:center;gap:18px;padding:13px 22px;max-width:1080px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;font:800 17px/1 Urbanist,sans-serif;color:var(--ink)}
+.brand img{width:30px;height:30px;border-radius:8px}
+.nav-links{display:flex;gap:18px;margin-left:auto;font-size:14.5px;color:var(--ink2)}
+.btn{display:inline-block;background:var(--blue);color:#fff;padding:12px 20px;border-radius:11px;font:600 15px/1 Inter,sans-serif;box-shadow:0 8px 20px rgba(29,78,216,.22)}
+.btn.small{padding:9px 15px;font-size:14px;box-shadow:none}
+.btn:hover{background:var(--blue2)}
+.hero{padding:56px 0 26px}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.kicker{display:inline-block;font:600 12px/1 Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--blue);background:#e8edfd;padding:7px 12px;border-radius:999px}
+h1{font-size:42px;margin:16px 0 14px}
+.lede{font-size:18px;color:var(--ink2);margin:0 0 22px;max-width:30em}
+.cta-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.cta-note{font-size:13.5px;color:var(--ink2)}
+.shot{width:100%;max-width:300px;border-radius:26px;box-shadow:0 24px 50px rgba(22,33,58,.18);display:block;margin:0 auto}
+.hero-shot{max-width:330px}
+.annot{display:block;text-align:center;font-size:13px;color:var(--ink2);margin-top:9px}
+section{padding:44px 0}
+.alt{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+h2{font-size:29px;margin-bottom:10px}
+.grid{display:grid;gap:18px;margin-top:26px}
+.c3{grid-template-columns:repeat(3,1fr)}
+.c2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{font-size:18px;margin-bottom:8px}
+.card p{margin:0;color:var(--ink2);font-size:15px}
+.ico{display:inline-flex;width:34px;height:34px;border-radius:10px;background:#e8edfd;color:var(--blue);align-items:center;justify-content:center;font-size:17px;margin-bottom:12px}
+.fcell{display:flex;flex-direction:column;gap:14px}
+.fcell .shot{max-width:230px}
+.num{font:800 30px/1 Urbanist,sans-serif;color:var(--blue)}
+.steps{padding-left:20px}
+.steps li{margin:9px 0}
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{background:#f2f5fb;font-weight:600;font-size:13.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2)}
+tr:last-child td{border-bottom:0}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;font-size:15.5px}
+.a{color:var(--ink2);font-size:15px;margin-top:9px}
+.final{background:linear-gradient(150deg,#16213a,#22345c);color:#f4f6fb;border-radius:22px;padding:38px;text-align:center}
+.final h2{color:#fff}
+.final p{color:#c4cfe4;max-width:34em;margin:10px auto 20px}
+.qr{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:18px;color:#c4cfe4;font-size:13px}
+.qr img{width:74px;height:74px;border-radius:10px;background:#fff;padding:5px}
+footer{background:#111a2e;color:#9fb0cc;padding:34px 0 26px;font-size:14px}
+.f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px}
+footer a{color:#cddaf0}
+footer h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#7f93b6;margin:0 0 10px}
+footer ul{list-style:none;padding:0;margin:0}
+footer li{margin:6px 0}
+.f-bottom{display:flex;justify-content:space-between;gap:14px;border-top:1px solid #22314e;margin-top:24px;padding-top:16px;font-size:13px;color:#7f93b6;flex-wrap:wrap}
+.priv{display:flex;gap:12px;align-items:flex-start;background:#eef6f1;border:1px solid #cfe6da;border-radius:14px;padding:16px;color:#14543c;font-size:15px}
+@media(max-width:860px){.hero-grid,.grid.c3,.grid.c2,.f-grid{grid-template-columns:1fr}h1{font-size:33px}.nav-links{display:none}.shot{max-width:260px}}
+</style>
+<script>(function(){try{var u='https://hit.haoapps.tech/c?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(location.pathname)+'&r='+encodeURIComponent(document.referrer||'');if(navigator.sendBeacon){navigator.sendBeacon(u);}else{new Image().src=u;}}catch(e){}})();</script>
+</head>
+<body>
+
+<header class="nav"><div class="nav-in">
+<a class="brand" href="/"><img src="/assets/icon.png" alt="Dupes app icon"><span>Dupes</span></a>
+<nav class="nav-links"><a href="#finds">What it finds</a><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#faq">FAQ</a></nav>
+<a class="btn small" id="navcta" href="https://apps.apple.com/us/app/dupes-duplicate-photo-cleaner/id6768160754">Download</a>
+</div></header>
+
+<section class="hero"><div class="wrap hero-grid">
+<div>
+<span class="kicker">On-device photo cleanup</span>
+<h1>Your iPhone is full of photos you don&rsquo;t need.</h1>
+<p class="lede">Dupes groups the duplicates, look-alikes, old screenshots and heavy videos, shows how much space you can get back, and lets you review every single item before anything is deleted.</p>
+<div class="cta-row">
+<a class="btn" id="herecta" href="https://apps.apple.com/us/app/dupes-duplicate-photo-cleaner/id6768160754">Download on the App Store</a>
+<span class="cta-note">Free to scan · iPhone · iOS 17+</span>
+</div>
+</div>
+<div><img class="shot hero-shot" src="/assets/shot1.jpg" alt="Dupes showing reclaimable storage"><span class="annot">Scan results: duplicates, similar shots, screenshots and videos in one view</span></div>
+</div></section>
+
+<section id="finds"><div class="wrap">
+<h2>What Dupes finds</h2>
+<p class="lede">Four kinds of clutter eat most of an iPhone&rsquo;s storage. Dupes sorts them into separate cleanup cards so you deal with the biggest win first.</p>
+<div class="grid c3">
+<div class="fcell"><img class="shot" src="/assets/shot2.jpg" alt="Dupes categories overview">
+<div class="card"><span class="ico">&#128247;</span><h3>Duplicate &amp; similar photos</h3><p>Repeated shots and visually near-identical ones, grouped together. Dupes recommends which keeper to keep so you are not comparing four versions of the same selfie.</p></div></div>
+<div class="fcell"><img class="shot" src="/assets/shot3.jpg" alt="Smart selection picking the sharpest photo">
+<div class="card"><span class="ico">&#127909;</span><h3>Screenshots &amp; large videos</h3><p>Old screenshots bundled into one pile, videos sorted by size so the biggest space hogs appear at the top instead of buried in the library.</p></div></div>
+<div class="card"><span class="ico">&#10024;</span><h3>Smart selection</h3><p>Inside each group, Dupes marks the sharpest shot as the best one and flags the blurrier or near-empty takes, so choosing takes a tap instead of a zoom-in comparison.</p></div>
+<div class="card"><span class="ico">&#9734;</span><h3>Unfavorited photos</h3><p>Everything you never marked as a favourite, gathered into one review card. A fast way to clear the &ldquo;might delete someday&rdquo; pile.</p></div>
+<div class="card"><span class="ico">&#128202;</span><h3>A number, not a guess</h3><p>Before you delete anything you see the estimated space you can reclaim, broken down by category &mdash; so cleaning ends when the number is good enough.</p></div>
+</div>
+</div></section>
+
+<section class="alt" id="how"><div class="wrap">
+<h2>You review. Nothing goes on its own.</h2>
+<p class="lede">The reason people are scared of photo-cleanup apps is that one wrong tap deletes a memory. Dupes is built around previewing.</p>
+<div class="grid c2">
+<div class="card"><h3>1. Scan on your phone</h3><p>The library is analysed locally. You get groups and a reclaimable-space estimate without anything leaving the device.</p></div>
+<div class="card"><h3>2. Open a group</h3><p>Duplicates, similar shots, screenshots or videos &mdash; each card shows what it holds and how much it weighs.</p></div>
+<div class="card"><h3>3. Preview before deleting</h3><p>Every item is visible before it is removed, with the recommended keeper marked. You can take the whole group or pick one by one.</p></div>
+<div class="card"><h3>4. See the space come back</h3><p>After a cleanup Dupes reports how much was actually freed, so progress is a number you can watch.</p></div>
+</div>
+<table>
+<tr><th></th><th>Free</th><th>Premium</th></tr>
+<tr><td>Scan and browse all results</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Preview every item before deletion</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Estimated reclaimable storage</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>Deleting photos</td><td>Limited allowance</td><td>Unlimited</td></tr>
+<tr><td>How you buy</td><td>&mdash;</td><td>One-time Lifetime unlock, or yearly Pro with a free trial</td></tr>
+</table>
+<p class="cta-note" style="margin-top:12px">Prices are shown inside the app and on the App Store page, in your own currency &mdash; they are not printed here so this page never shows a stale number.</p>
+</div></section>
+
+<section id="privacy"><div class="wrap">
+<h2>Private by design</h2>
+<div class="priv"><span style="font-size:20px">&#128274;</span><div><strong>Photo analysis happens on your device.</strong> Your photos are not uploaded to a server, and there is no account to create. Dupes asks for library access so it can analyse and clean the photos you choose &mdash; nothing else.</div></div>
+<div class="grid c3" style="margin-top:20px">
+<div class="card"><h3>No sign-up</h3><p>No email, no cloud account, no sync. Delete the app and nothing of yours is sitting on anyone&rsquo;s server.</p></div>
+<div class="card"><h3>No ad SDK</h3><p>The app contains no advertising or tracking SDKs.</p></div>
+<div class="card"><h3>Not a medical or backup tool</h3><p>Dupes is a cleanup tool. Keep a backup you trust &mdash; it never deletes without you confirming.</p></div>
+</div>
+</div></section>
+
+<section class="alt" id="faq"><div class="wrap">
+<h2>Questions people actually ask</h2>
+<details><summary>Will it delete my photos by itself?</summary><div class="a">No. Nothing is removed until you preview it and confirm. The free tier also caps how much you can delete, so an accidental bulk-tap cannot wipe a library.</div></details>
+<details><summary>What is the difference between &ldquo;duplicate&rdquo; and &ldquo;similar&rdquo;?</summary><div class="a">Duplicates are effectively the same image. Similar are burst shots, edited variants, or the same scene photographed twice. They are grouped separately because you usually want different rules for each.</div></details>
+<details><summary>Are my photos uploaded anywhere?</summary><div class="a">No. The scan runs on your iPhone. Your library stays on the device.</div></details>
+<details><summary>Why should I not just use the built-in Photos cleanup?</summary><div class="a">iOS has a duplicates folder, but it does not sort screenshots into a pile, rank videos by size, or show you a reclaimable-space estimate before you start. Dupes is built for the whole &ldquo;my storage is full&rdquo; job, not just exact copies.</div></details>
+<details><summary>Does it work with iCloud Photos?</summary><div class="a">Dupes works on the photos visible in your library. If you use iCloud Photos, deletions behave the same way they do in the Photos app &mdash; review before you confirm.</div></details>
+<details><summary>One-time purchase or subscription?</summary><div class="a">Both exist. Lifetime is a single purchase with permanent access. Pro Yearly starts with a free trial for eligible new subscribers and renews automatically unless cancelled at least 24 hours before renewal. You manage or cancel it in your Apple ID settings.</div></details>
+</div></section>
+
+<section><div class="wrap"><div class="final">
+<h2>Get the space back without losing the good ones</h2>
+<p>Scan free, see the number, review every item, then decide.</p>
+<a class="btn" id="endcta" href="https://apps.apple.com/us/app/dupes-duplicate-photo-cleaner/id6768160754" style="background:#fff;color:#16213a;box-shadow:none">Download Dupes for iPhone</a>
+<div class="qr"><img src="/assets/qr.png" alt="QR code to open Dupes on the App Store"><span>Scan to open on your iPhone</span></div>
+</div></div></section>
+
+<footer><div class="wrap">
+<div class="f-grid">
+<div><div class="brand" style="color:#fff;margin-bottom:10px"><img src="/assets/icon.png" alt=""><span>Dupes</span></div>
+<p style="margin:0">A photo cleanup tool that runs on your device. Find duplicates, similar shots, old screenshots and heavy videos &mdash; and reclaim the space, one reviewed group at a time.</p></div>
+<div><h3>Product</h3><ul>
+<li><a href="https://apps.apple.com/us/app/dupes-duplicate-photo-cleaner/id6768160754">Download on the App Store</a></li>
+<li><a href="#finds">What it finds</a></li>
+<li><a href="#how">Free vs premium</a></li>
+<li><a href="#faq">FAQ</a></li></ul></div>
+<div><h3>Support &amp; legal</h3><ul>
+<li><a href="mailto:huangxiaohao7023@icloud.com">Contact support</a></li>
+<li><a href="https://xiaohao7023.github.io/dupes-legal/privacy.html">Privacy Policy</a></li>
+<li><a href="https://xiaohao7023.github.io/dupes-legal/terms.html">Terms of Use</a></li>
+<li><a href="https://xiaohao7023.github.io/dupes-legal/support.html">Help centre</a></li></ul></div>
+</div>
+<div class="f-bottom"><span>&copy; 2026 Xiaohao Huang</span><span>Your photos stay on your phone.</span></div>
+</div></footer>
+
+<script>
+(function(){
+  var ids=['navcta','herecta','endcta'];
+  for(var i=0;i<ids.length;i++){
+    (function(id){
+      var el=document.getElementById(id); if(!el) return;
+      el.addEventListener('click',function(){
+        try{navigator.sendBeacon('https://hit.haoapps.tech/c?h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(location.pathname+'?cta=appstore')+'&r='+encodeURIComponent(document.referrer||''));}catch(e){}
+      });
+    })(ids[i]);
+  }
+})();
+</script>
+</body>
+</html>
